@@ -63,7 +63,10 @@ if (Test-Path $vbox) {
   & $vbox controlvm probe-vm poweroff 2>&1 | Tee-Object -FilePath $log -Append
 }
 
-RunTimeout "C:\lab\eNSP-Setup.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" 300 "ensp" | Out-Null
+& curl.exe -L -s -o C:\lab\npcap.exe https://npcap.com/dist/npcap-1.79.exe
+RunTimeout "C:\lab\npcap.exe" "/S /winpcap_mode=yes" 120 "npcap" | Out-Null
+RunTimeout "C:\lab\eNSP-Setup.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG=C:\lab\ensp-install.log" 300 "ensp" | Out-Null
+if (Test-Path C:\lab\ensp-install.log) { Get-Content C:\lab\ensp-install.log -Tail 60 | Tee-Object -FilePath $log -Append }
 foreach ($d in @("C:\Program Files\Huawei","C:\Program Files (x86)\Huawei","C:\eNSP")) {
   if (Test-Path $d) { Get-ChildItem $d -Recurse -Depth 2 | Select-Object -First 40 FullName | Format-Table | Out-String | Tee-Object -FilePath $log -Append }
 }
