@@ -37,7 +37,7 @@ Shot "desktop-start"
 $base = "https://github.com/yuchen-ya/eNSP-install-win/releases/download/v1.0.0"
 New-Item -ItemType Directory -Force C:\lab | Out-Null
 $urls = @{
-  "VirtualBox-5.2.44-139111-Win.exe" = "$base/VirtualBox-5.2.44-139111-Win.exe"
+  "VirtualBox-7.2.24-175303-Win.exe" = "https://download.virtualbox.org/virtualbox/7.2.24/VirtualBox-7.2.24-175303-Win.exe"
   "eNSP-Setup.exe" = "$base/eNSP-Setup.exe"
 }
 foreach ($f in $urls.Keys) {
@@ -47,7 +47,7 @@ foreach ($f in $urls.Keys) {
   L "$f size=$((Get-Item C:\lab\$f).Length) signature=$($sig.Status) signer=$($sig.SignerCertificate.Subject)"
 }
 
-RunTimeout "C:\lab\VirtualBox-5.2.44-139111-Win.exe" "--silent --ignore-reboot" 300 "vbox" | Out-Null
+RunTimeout "C:\lab\VirtualBox-7.2.24-175303-Win.exe" "--silent --ignore-reboot" 300 "vbox" | Out-Null
 
 $vbox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
 L "VBoxManage exists: $(Test-Path $vbox)"
@@ -63,7 +63,7 @@ if (Test-Path $vbox) {
   & $vbox controlvm probe-vm poweroff 2>&1 | Tee-Object -FilePath $log -Append
 }
 
-RunTimeout "C:\lab\eNSP-Setup.exe" "/S" 300 "ensp" | Out-Null
+RunTimeout "C:\lab\eNSP-Setup.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" 300 "ensp" | Out-Null
 foreach ($d in @("C:\Program Files\Huawei","C:\Program Files (x86)\Huawei","C:\eNSP")) {
   if (Test-Path $d) { Get-ChildItem $d -Recurse -Depth 2 | Select-Object -First 40 FullName | Format-Table | Out-String | Tee-Object -FilePath $log -Append }
 }
