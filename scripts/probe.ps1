@@ -64,37 +64,14 @@ if (Test-Path $vbox) {
 }
 
 
-Add-Type @"
-using System; using System.Runtime.InteropServices;
-public class Mouse { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
-[DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,IntPtr e); }
-"@
-function Click($x,$y) { [Mouse]::SetCursorPos($x,$y); Start-Sleep -Milliseconds 300; [Mouse]::mouse_event(2,0,0,0,[IntPtr]::Zero); [Mouse]::mouse_event(4,0,0,0,[IntPtr]::Zero); Start-Sleep -Seconds 2 }
-L "Launch eNSP GUI installer"
-$p = Start-Process C:\lab\eNSP-Setup.exe -PassThru
-for ($i=1; $i -le 14; $i++) {
-  Start-Sleep -Seconds 4
-  Shot "ensp-step$i"
-  $w = Get-Process | Where-Object { $_.MainWindowTitle -match 'Setup|eNSP|WinPcap|VirtualBox|Wireshark' } | ForEach-Object { "$($_.ProcessName):$($_.MainWindowTitle)" }
-  L "step$i windows: $($w -join ' | ')"
-  if ($p.HasExited) { L "installer exited $($p.ExitCode)"; break }
 
-  try {
-    Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-    $root = [System.Windows.Automation.AutomationElement]::RootElement
-    $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)
-    $btns = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
-    foreach ($b in $btns) {
-      if ($b.Current.Name -match 'Next|Install|Finish|Yes|OK|I Agree|Accept') {
-        L "UIA invoke button '$($b.Current.Name)'"
-        $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-        break
-      }
-    }
-  } catch { L "UIA failed: $_" }
-  Start-Sleep -Seconds 2
-}
-if (-not $p.HasExited) { Shot "ensp-final"; L "installer still running" }
+& curl.exe -L -s -o C:\lab\innoextract.zip https://github.com/dscharrer/innoextract/releases/download/1.9/innoextract-1.9-windows.zip
+Expand-Archive C:\lab\innoextract.zip C:\lab\innoextract -Force
+L "Extracting eNSP installer with innoextract"
+& C:\lab\innoextract\innoextract.exe -d C:\lab\ensp-extracted C:\lab\eNSP-Setup.exe 2>&1 | Select-Object -Last 20 | Tee-Object -FilePath $log -Append
+Get-ChildItem C:\lab\ensp-extracted -Recurse -Depth 3 | Select-Object -First 60 FullName | Format-Table | Out-String | Tee-Object -FilePath $log -Append
+$client = Get-ChildItem C:\lab\ensp-extracted -Recurse -Filter *.exe | Where-Object { $_.Name -match 'eNSP' } | Select-Object -First 5
+$client | ForEach-Object { L "exe: $($_.FullName)" }
 foreach ($d in @("C:\Program Files\Huawei","C:\Program Files (x86)\Huawei","C:\eNSP")) {
   if (Test-Path $d) { Get-ChildItem $d -Recurse -Depth 2 | Select-Object -First 40 FullName | Format-Table | Out-String | Tee-Object -FilePath $log -Append }
 }
