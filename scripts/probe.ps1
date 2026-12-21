@@ -78,7 +78,21 @@ for ($i=1; $i -le 14; $i++) {
   $w = Get-Process | Where-Object { $_.MainWindowTitle -match 'Setup|eNSP|WinPcap|VirtualBox|Wireshark' } | ForEach-Object { "$($_.ProcessName):$($_.MainWindowTitle)" }
   L "step$i windows: $($w -join ' | ')"
   if ($p.HasExited) { L "installer exited $($p.ExitCode)"; break }
-  Click 645 525
+
+  try {
+    Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+    $root = [System.Windows.Automation.AutomationElement]::RootElement
+    $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Button)
+    $btns = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
+    foreach ($b in $btns) {
+      if ($b.Current.Name -match 'Next|Install|Finish|Yes|OK|I Agree|Accept') {
+        L "UIA invoke button '$($b.Current.Name)'"
+        $b.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+        break
+      }
+    }
+  } catch { L "UIA failed: $_" }
+  Start-Sleep -Seconds 2
 }
 if (-not $p.HasExited) { Shot "ensp-final"; L "installer still running" }
 foreach ($d in @("C:\Program Files\Huawei","C:\Program Files (x86)\Huawei","C:\eNSP")) {
