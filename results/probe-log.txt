@@ -1,0 +1,266 @@
+07:46:51 === OS / CPU ===
+
+Caption : Microsoft Windows Server 2022 Datacenter
+Version : 10.0.20348
+
+
+
+Name                                    : INTEL(R) XEON(R) PLATINUM 8573C
+NumberOfCores                           : 2
+VirtualizationFirmwareEnabled           : False
+SecondLevelAddressTranslationExtensions : False
+VMMonitorModeExtensions                 : False
+
+
+07:46:52 HypervisorPresent: True
+07:46:52 RAM GB: 16
+07:46:53 Screenshot desktop-start 1024x768
+07:46:53 Downloading eNSP-Setup.exe
+07:46:57 eNSP-Setup.exe size=568771947 signature=NotSigned signer=
+07:46:57 Downloading VirtualBox-7.2.24-175303-Win.exe
+07:46:59 VirtualBox-7.2.24-175303-Win.exe size=178092640 signature=Valid signer=CN="Oracle America, Inc.", O="Oracle America, Inc.", L=Redwood City, S=California, C=US
+07:46:59 Run vbox : C:\lab\VirtualBox-7.2.24-175303-Win.exe --silent --ignore-reboot (timeout 300s)
+07:47:16 vbox exit 0
+07:47:16 VBoxManage exists: True
+7.2.24r175303
+Name:            VirtualBox Host-Only Ethernet Adapter
+GUID:            6df6c664-2f20-48aa-a5d0-5416ca0d2c03
+DHCP:            Disabled
+IPAddress:       192.168.56.1
+NetworkMask:     255.255.255.0
+IPV6Address:     fe80::8258:1dbe:e358:51c8
+IPV6NetworkMaskPrefixLength: 64
+HardwareAddress: 0a:00:27:00:00:15
+MediumType:      Ethernet
+Wireless:        No
+Status:          Up
+VBoxNetworkName: HostInterfaceNetworking-VirtualBox Host-Only Ethernet Adapter
+
+Virtual machine 'probe-vm' is created and registered.
+UUID: d2049580-1e1c-485a-84dd-e1970b9f5300
+Settings file: 'C:\Users\runneradmin\VirtualBox VMs\probe-vm\probe-vm.vbox'
+Waiting for VM "probe-vm" to power on...
+VM "probe-vm" has been successfully started.
+"probe-vm" {d2049580-1e1c-485a-84dd-e1970b9f5300}
+
+VMState="running"
+
+0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%
+07:47:39 Extracting eNSP installer with innoextract
+ - "app\vboxserver\devices\LSW\s5700\log_en_US.res"
+ - "app\vboxserver\devices\LSW\s5700\log_zh_CN_UTF8.res"
+ - "app\vboxserver\devices\LSW\s5700\lowmem.dat"
+ - "app\vboxserver\devices\LSW\s5700\mibtree.xml"
+ - "app\vboxserver\devices\LSW\s5700\paf_vrp_53hi.txt"
+ - "app\vboxserver\devices\LSW\s5700\tcl82.dll"
+ - "app\vboxserver\devices\LSW\s5700\trap_com.res"
+ - "app\vboxserver\devices\LSW\s5700\trap_en_US.res"
+ - "app\vboxserver\devices\LSW\s5700\trap_zh_CN_UTF8.res"
+ - "app\vboxserver\devices\LSW\s5700\config\config.xml"
+ - "app\vboxserver\devices\LSW\s5700\config\datafile.xml"
+ - "app\vboxserver\WlanBaseBackup\WLAN_AC_Base\WLAN_AC_Base.vbox", "app\vboxserver\WLAN_AC_Base\WLAN_AC_Base.vbox"
+ - "app\vboxserver\WLAN_AC_Base\WLAN_AC_Base.vdi", "app\vboxserver\WlanBaseBackup\WLAN_AC_Base\WLAN_AC_Base.vdi"
+ - "app\vboxserver\WLAN_AD_Base\WLAN_AD_Base.vbox", "app\vboxserver\WlanBaseBackup\WLAN_AD_Base\WLAN_AD_Base.vbox"
+ - "app\vboxserver\WlanBaseBackup\WLAN_AD_Base\WLAN_AD_Base.vdi", "app\vboxserver\WLAN_AD_Base\WLAN_AD_Base.vdi"
+ - "app\vboxserver\WLAN_AP_Base\WLAN_AP_Base.vbox", "app\vboxserver\WlanBaseBackup\WLAN_AP_Base\WLAN_AP_Base.vbox"
+ - "app\vboxserver\WlanBaseBackup\WLAN_AP_Base\WLAN_AP_Base.vdi", "app\vboxserver\WLAN_AP_Base\WLAN_AP_Base.vdi"
+ - "app\vboxserver\WlanBaseBackup\WLAN_SAP_Base\WLAN_SAP_Base.vbox", "app\vboxserver\WLAN_SAP_Base\WLAN_SAP_Base.vbox"
+ - "app\vboxserver\WlanBaseBackup\WLAN_SAP_Base\WLAN_SAP_Base.vdi", "app\vboxserver\WLAN_SAP_Base\WLAN_SAP_Base.vdi"
+Done.
+
+FullName
+--------
+C:\lab\ensp-extracted\app
+C:\lab\ensp-extracted\app\cfg
+C:\lab\ensp-extracted\app\consoleserver
+C:\lab\ensp-extracted\app\examples
+C:\lab\ensp-extracted\app\help
+C:\lab\ensp-extracted\app\plugin
+C:\lab\ensp-extracted\app\res
+C:\lab\ensp-extracted\app\tools
+C:\lab\ensp-extracted\app\update
+C:\lab\ensp-extracted\app\vboxserver
+C:\lab\ensp-extracted\app\¸üÐÂÈÕÖ¾.txt
+C:\lab\ensp-extracted\app\eNSP_Client.exe
+C:\lab\ensp-extracted\app\registervm.bat
+C:\lab\ensp-extracted\app\unregistervm.bat
+C:\lab\ensp-extracted\app\whatsnew.txt
+C:\lab\ensp-extracted\app\cfg\config_server.ini
+C:\lab\ensp-extracted\app\cfg\config_sys.ini
+C:\lab\ensp-extracted\app\consoleserver\Device
+C:\lab\ensp-extracted\app\consoleserver\resource
+C:\lab\ensp-extracted\app\consoleserver\workspaces
+C:\lab\ensp-extracted\app\consoleserver\Device\AR
+C:\lab\ensp-extracted\app\consoleserver\Device\FW
+C:\lab\ensp-extracted\app\consoleserver\Device\LSW
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ac_6005.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ac_6605.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ad9430DN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap1010SN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap2010DN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap2030DN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap2050DN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap3030DN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap4030TN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap4050DN_E.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap5010SN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap5030DN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap6050DN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap6510DN_AGN_US.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap6610DN_AGN_US.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap7030DE.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap7050DE.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap8030DN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap8130DN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_ap9131DN.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_R230D.cfg
+C:\lab\ensp-extracted\app\consoleserver\resource\resource_R250D.cfg
+C:\lab\ensp-extracted\app\examples\1-1RIPv1&v2
+C:\lab\ensp-extracted\app\examples\2-1Single-Area OSPF
+C:\lab\ensp-extracted\app\examples\2-2Multi-Area OSPF
+C:\lab\ensp-extracted\app\examples\2-3OSPF Adjacency Relationships and Various Types of LSAs
+C:\lab\ensp-extracted\app\examples\2-4OSPF Stub Area and NSSA
+C:\lab\ensp-extracted\app\examples\2-5OSPF VCs and Inter-Area Route Filtering
+C:\lab\ensp-extracted\app\examples\2-6OSPF Troubleshooting
+C:\lab\ensp-extracted\app\examples\3-1BGP&EBGP
+C:\lab\ensp-extracted\app\examples\3-2BGP Route Aggregation
+C:\lab\ensp-extracted\app\examples\3-3BGP Attributes and Path Selection 1
+C:\lab\ensp-extracted\app\examples\3-4BGP Attributes and Path Selection 2 (Optional)
+C:\lab\ensp-extracted\app\examples\3-6BGP Troubleshooting
+C:\lab\ensp-extracted\app\examples\3-7BGP Route Reflector
+C:\lab\ensp-extracted\app\examples\3-8BGP Confederation (Optional)
+C:\lab\ensp-extracted\app\examples\5-2PIM-SM and Dynamic RP
+
+
+07:48:36 exe: C:\lab\ensp-extracted\app\eNSP_Client.exe
+07:48:36 exe: C:\lab\ensp-extracted\app\plugin\pc_client_server\eNSP_PCClient.exe
+07:48:36 exe: C:\lab\ensp-extracted\app\plugin\pc_client_server\eNSP_PCServer.exe
+07:48:36 exe: C:\lab\ensp-extracted\app\vboxserver\eNSP_VBoxServer.exe
+07:48:36 exe: C:\lab\ensp-extracted\app\vboxserver\devices\AR\AR\eNSP_Router.exe
+07:48:36 registervm.bat:
+@echo off
+set VBOX_BIN=%1
+set enspPath=%2
+
+cd %enspPath%
+set "enspPath=%~dp0"
+set "AR_VBOX=%enspPath%\VBoxServer\AR_Base\AR_Base.vbox"
+set "WLAN_AC_VBOX=%enspPath%\VBoxServer\WLAN_AC_Base\WLAN_AC_Base.vbox"
+set "WLAN_AD_VBOX=%enspPath%\VBoxServer\WLAN_AD_Base\WLAN_AD_Base.vbox"
+set "WLAN_SAP_VBOX=%enspPath%\VBoxServer\WLAN_SAP_Base\WLAN_SAP_Base.vbox"
+set "WLAN_AP_VBOX=%enspPath%\VBoxServer\WLAN_AP_Base\WLAN_AP_Base.vbox"
+
+(echo %date% %time%
+echo %VBOX_BIN% registervm "%AR_VBOX%"
+%VBOX_BIN% registervm "%AR_VBOX%"
+echo %VBOX_BIN% snapshot "AR_Base" take "AR_Base_Link"
+%VBOX_BIN% snapshot "AR_Base" take "AR_Base_Link"
+
+echo %VBOX_BIN% registervm "%WLAN_AC_VBOX%"
+%VBOX_BIN% registervm "%WLAN_AC_VBOX%"
+echo %VBOX_BIN% snapshot "WLAN_AC_Base" take "WLAN_AC_Base_Link"
+%VBOX_BIN% snapshot "WLAN_AC_Base" take "WLAN_AC_Base_Link"
+
+echo %VBOX_BIN% registervm "%WLAN_AD_VBOX%"
+%VBOX_BIN% registervm "%WLAN_AD_VBOX%"
+echo %VBOX_BIN% snapshot "WLAN_AD_Base" take "WLAN_AD_Base_Link"
+%VBOX_BIN% snapshot "WLAN_AD_Base" take "WLAN_AD_Base_Link" 
+
+echo %VBOX_BIN% registervm "%WLAN_SAP_VBOX%"
+%VBOX_BIN% registervm "%WLAN_SAP_VBOX%"
+echo %VBOX_BIN% snapshot "WLAN_SAP_Base" take "WLAN_SAP_Base_Link"
+%VBOX_BIN% snapshot "WLAN_SAP_Base" take "WLAN_SAP_Base_Link" 
+
+echo %VBOX_BIN% registervm "%WLAN_AP_VBOX%"
+%VBOX_BIN% registervm "%WLAN_AP_VBOX%"
+echo %VBOX_BIN% snapshot "WLAN_AP_Base" take "WLAN_AP_Base_Link"
+%VBOX_BIN% snapshot "WLAN_AP_Base" take "WLAN_AP_Base_Link") >>%3 2>&1
+07:48:43 Running registervm.bat
+"probe-vm" {d2049580-1e1c-485a-84dd-e1970b9f5300}
+07:48:51 Launch eNSP_Client
+07:49:16 Screenshot ensp-client-25s 1024x768
+07:49:16 proc eNSP_Client ''
+07:49:36 Screenshot ensp-client-45s 1024x768
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+::               61118           868
+::               58807          3132
+::               53407          3696
+::               49668          2444
+::               49667          1928
+::               49666          1536
+::               49665           748
+::               49664           896
+::               47001             4
+::                5986             4
+::                5985             4
+::                3389          1156
+::                2179          1812
+::                2107          3696
+::                2105          3696
+::                2103          3696
+::                1801          3696
+0.0.0.0          61118           868
+0.0.0.0          58807          3132
+0.0.0.0          53407          3696
+0.0.0.0          49668          2444
+0.0.0.0          49667          1928
+0.0.0.0          49666          1536
+0.0.0.0          49665           748
+0.0.0.0          49664           896
+0.0.0.0           3389          1156
+0.0.0.0           2179          1812
+0.0.0.0           2107          3696
+0.0.0.0           2105          3696
+0.0.0.0           2103          3696
+0.0.0.0           1801          3696
+
+
+
+FullName
+--------
+C:\eNSP\cfg
+C:\eNSP\consoleserver
+C:\eNSP\examples
+C:\eNSP\help
+C:\eNSP\plugin
+C:\eNSP\res
+C:\eNSP\tools
+C:\eNSP\update
+C:\eNSP\vboxserver
+C:\eNSP\¸üÐÂÈÕÖ¾.txt
+C:\eNSP\eNSP_Client.exe
+C:\eNSP\registervm.bat
+C:\eNSP\unregistervm.bat
+C:\eNSP\whatsnew.txt
+C:\eNSP\cfg\config_server.ini
+C:\eNSP\cfg\config_sys.ini
+C:\eNSP\consoleserver\Device
+C:\eNSP\consoleserver\resource
+C:\eNSP\consoleserver\workspaces
+C:\eNSP\consoleserver\Device\AR
+C:\eNSP\consoleserver\Device\FW
+C:\eNSP\consoleserver\Device\LSW
+C:\eNSP\consoleserver\resource\resource_ac_6005.cfg
+C:\eNSP\consoleserver\resource\resource_ac_6605.cfg
+C:\eNSP\consoleserver\resource\resource_ad9430DN.cfg
+C:\eNSP\consoleserver\resource\resource_ap1010SN.cfg
+C:\eNSP\consoleserver\resource\resource_ap2010DN.cfg
+C:\eNSP\consoleserver\resource\resource_ap2030DN.cfg
+C:\eNSP\consoleserver\resource\resource_ap2050DN.cfg
+C:\eNSP\consoleserver\resource\resource_ap3030DN.cfg
+C:\eNSP\consoleserver\resource\resource_ap4030TN.cfg
+C:\eNSP\consoleserver\resource\resource_ap4050DN_E.cfg
+C:\eNSP\consoleserver\resource\resource_ap5010SN.cfg
+C:\eNSP\consoleserver\resource\resource_ap5030DN.cfg
+C:\eNSP\consoleserver\resource\resource_ap6050DN.cfg
+C:\eNSP\consoleserver\resource\resource_ap6510DN_AGN_US.cfg
+C:\eNSP\consoleserver\resource\resource_ap6610DN_AGN_US.cfg
+C:\eNSP\consoleserver\resource\resource_ap7030DE.cfg
+C:\eNSP\consoleserver\resource\resource_ap7050DE.cfg
+C:\eNSP\consoleserver\resource\resource_ap8030DN.cfg
+
+
+07:49:37 Screenshot desktop-end 1024x768
+07:49:37 === DONE ===
