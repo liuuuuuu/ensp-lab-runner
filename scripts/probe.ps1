@@ -71,7 +71,20 @@ L "Extracting eNSP installer with innoextract"
 & C:\lab\innoextract\innoextract.exe -d C:\lab\ensp-extracted C:\lab\eNSP-Setup.exe 2>&1 | Select-Object -Last 20 | Tee-Object -FilePath $log -Append
 Get-ChildItem C:\lab\ensp-extracted -Recurse -Depth 3 | Select-Object -First 60 FullName | Format-Table | Out-String | Tee-Object -FilePath $log -Append
 $client = Get-ChildItem C:\lab\ensp-extracted -Recurse -Filter *.exe | Where-Object { $_.Name -match 'eNSP' } | Select-Object -First 5
+
 $client | ForEach-Object { L "exe: $($_.FullName)" }
+L "registervm.bat:"; Get-Content C:\lab\ensp-extracted\app\registervm.bat | Tee-Object -FilePath $log -Append
+Copy-Item C:\lab\ensp-extracted\app C:\eNSP -Recurse -Force
+L "Running registervm.bat"
+Push-Location C:\eNSP; & cmd /c registervm.bat 2>&1 | Tee-Object -FilePath $log -Append; Pop-Location
+& $vbox list vms 2>&1 | Tee-Object -FilePath $log -Append
+L "Launch eNSP_Client"
+Start-Process C:\eNSP\eNSP_Client.exe
+Start-Sleep 25; Shot "ensp-client-25s"
+Get-Process | Where-Object { $_.ProcessName -match 'eNSP|VBox' } | ForEach-Object { L "proc $($_.ProcessName) '$($_.MainWindowTitle)'" }
+Start-Sleep 20; Shot "ensp-client-45s"
+Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -gt 1000 } | Select-Object LocalAddress,LocalPort,OwningProcess | Format-Table | Out-String | Tee-Object -FilePath $log -Append
+
 foreach ($d in @("C:\Program Files\Huawei","C:\Program Files (x86)\Huawei","C:\eNSP")) {
   if (Test-Path $d) { Get-ChildItem $d -Recurse -Depth 2 | Select-Object -First 40 FullName | Format-Table | Out-String | Tee-Object -FilePath $log -Append }
 }
