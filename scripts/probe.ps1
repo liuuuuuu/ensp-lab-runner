@@ -63,10 +63,24 @@ if (Test-Path $vbox) {
   & $vbox controlvm probe-vm poweroff 2>&1 | Tee-Object -FilePath $log -Append
 }
 
-& curl.exe -L -s -o C:\lab\npcap.exe https://npcap.com/dist/npcap-1.79.exe
-RunTimeout "C:\lab\npcap.exe" "/S /winpcap_mode=yes" 120 "npcap" | Out-Null
-RunTimeout "C:\lab\eNSP-Setup.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG=C:\lab\ensp-install.log" 300 "ensp" | Out-Null
-if (Test-Path C:\lab\ensp-install.log) { Get-Content C:\lab\ensp-install.log -Tail 60 | Tee-Object -FilePath $log -Append }
+
+Add-Type @"
+using System; using System.Runtime.InteropServices;
+public class Mouse { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
+[DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,IntPtr e); }
+"@
+function Click($x,$y) { [Mouse]::SetCursorPos($x,$y); Start-Sleep -Milliseconds 300; [Mouse]::mouse_event(2,0,0,0,[IntPtr]::Zero); [Mouse]::mouse_event(4,0,0,0,[IntPtr]::Zero); Start-Sleep -Seconds 2 }
+L "Launch eNSP GUI installer"
+$p = Start-Process C:\lab\eNSP-Setup.exe -PassThru
+for ($i=1; $i -le 14; $i++) {
+  Start-Sleep -Seconds 4
+  Shot "ensp-step$i"
+  $w = Get-Process | Where-Object { $_.MainWindowTitle -match 'Setup|eNSP|WinPcap|VirtualBox|Wireshark' } | ForEach-Object { "$($_.ProcessName):$($_.MainWindowTitle)" }
+  L "step$i windows: $($w -join ' | ')"
+  if ($p.HasExited) { L "installer exited $($p.ExitCode)"; break }
+  Click 645 525
+}
+if (-not $p.HasExited) { Shot "ensp-final"; L "installer still running" }
 foreach ($d in @("C:\Program Files\Huawei","C:\Program Files (x86)\Huawei","C:\eNSP")) {
   if (Test-Path $d) { Get-ChildItem $d -Recurse -Depth 2 | Select-Object -First 40 FullName | Format-Table | Out-String | Tee-Object -FilePath $log -Append }
 }
